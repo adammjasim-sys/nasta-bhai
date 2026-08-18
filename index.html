@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>নাস্তা ভাই | অনলাইন নাস্তা অর্ডার</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:Arial,"Noto Sans Bengali",sans-serif;
+    background:#fff8ef;
+    color:#332018;
+}
+
+/* HEADER */
+
+header{
+    background:linear-gradient(135deg,#ff7b00,#e63900);
+    color:white;
+    padding:15px 6%;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 3px 15px rgba(0,0,0,.2);
+}
+
+.nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+}
+
+.logo small{
+    display:block;
+    font-size:12px;
+    font-weight:normal;
+}
+
+.nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+    font-weight:bold;
+}
+
+/* HERO */
+
+.hero{
+    padding:65px 6%;
+    text-align:center;
+    background:linear-gradient(135deg,#fff0d4,#ffd9a3);
+}
+
+.hero h1{
+    font-size:45px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    font-size:20px;
+    margin-bottom:25px;
+}
+
+.btn{
+    display:inline-block;
+    background:#d62828;
+    color:white;
+    text-decoration:none;
+    border:0;
+    border-radius:10px;
+    padding:13px 25px;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* PRODUCTS */
+
+section{
+    padding:50px 6%;
+}
+
+.title{
+    text-align:center;
+    font-size:32px;
+    margin-bottom:30px;
+}
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:20px;
+}
+
+.product{
+    background:white;
+    border-radius:18px;
+    padding:20px;
+    text-align:center;
+    border:1px solid #f0ddc5;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.product:hover{
+    transform:translateY(-5px);
+}
+
+.food{
+    font-size:65px;
+}
+
+.product h3{
+    font-size:21px;
+    margin:8px 0;
+}
+
+.price{
+    color:#d62828;
+    font-size:23px;
+    font-weight:bold;
+    margin-bottom:12px;
+}
+
+.product button{
+    background:#f77f00;
+    color:white;
+    border:0;
+    border-radius:8px;
+    padding:10px 15px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* INFORMATION */
+
+.info{
+    background:#332018;
+    color:white;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.info-box{
+    text-align:center;
+    padding:20px;
+}
+
+.info-box h3{
+    color:#ffb703;
+    margin-bottom:8px;
+}
+
+/* CART BUTTON */
+
+.cart-button{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    background:#d62828;
+    color:white;
+    padding:15px 20px;
+    border-radius:50px;
+    cursor:pointer;
+    font-weight:bold;
+    box-shadow:0 5px 20px rgba(0,0,0,.3);
+    z-index:2000;
+}
+
+/* CART */
+
+.cart-box{
+    display:none;
+    position:fixed;
+    right:20px;
+    bottom:80px;
+    width:380px;
+    max-width:calc(100% - 40px);
+    background:white;
+    padding:22px;
+    border-radius:15px;
+    box-shadow:0 5px 30px rgba(0,0,0,.3);
+    z-index:2000;
+    max-height:80vh;
+    overflow-y:auto;
+}
+
+.cart-item{
+    display:flex;
+    justify-content:space-between;
+    padding:8px 0;
+    border-bottom:1px solid #eee;
+}
+
+.total{
+    font-size:19px;
+    font-weight:bold;
+    margin:15px 0;
+    line-height:1.8;
+}
+
+/* FORM */
+
+.form-group{
+    margin-bottom:12px;
+}
+
+.form-group label{
+    display:block;
+    font-weight:bold;
+    margin-bottom:5px;
+}
+
+.form-group input,
+.form-group textarea{
+    width:100%;
+    padding:11px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:15px;
+}
+
+.form-group textarea{
+    min-height:70px;
+    resize:vertical;
+}
+
+/* WHATSAPP */
+
+.whatsapp-btn{
+    width:100%;
+    background:#25D366;
+    color:white;
+    border:0;
+    padding:13px;
+    border-radius:9px;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.clear-btn{
+    width:100%;
+    background:#777;
+    color:white;
+    border:0;
+    padding:9px;
+    border-radius:8px;
+    margin-top:8px;
+    cursor:pointer;
+}
+
+/* SUCCESS MESSAGE */
+
+.success-message{
+    display:none;
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:90%;
+    max-width:420px;
+    background:white;
+    padding:30px;
+    border-radius:18px;
+    text-align:center;
+    box-shadow:0 10px 40px rgba(0,0,0,.3);
+    z-index:5000;
+}
+
+.success-message .icon{
+    font-size:60px;
+}
+
+.success-message h2{
+    color:#25a244;
+    margin:10px 0;
+}
+
+.success-message button{
+    margin-top:15px;
+    background:#f77f00;
+    color:white;
+    border:0;
+    padding:11px 20px;
+    border-radius:8px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* FOOTER */
+
+footer{
+    background:#211711;
+    color:white;
+    text-align:center;
+    padding:22px;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+    .products{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .info{
+        grid-template-columns:1fr;
+    }
+
+    .hero h1{
+        font-size:35px;
+    }
+}
+
+@media(max-width:500px){
+
+    .logo{
+        font-size:23px;
+    }
+
+    .nav a{
+        display:none;
+    }
+
+    .products{
+        grid-template-columns:1fr 1fr;
+        gap:12px;
+    }
+
+    .product{
+        padding:12px;
+    }
+
+    .food{
+        font-size:50px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- HEADER -->
+
+<header>
+
+<div class="nav">
+
+<div class="logo">
+
+🍴 নাস্তা ভাই
+
+<small>
+স্বাদের নাস্তা, আপনার হাতের কাছে
+</small>
+
+</div>
+
+<div>
+
+<a href="#menu">মেনু</a>
+
+<a href="#contact">যোগাযোগ</a>
+
+</div>
+
+</div>
+
+</header>
+
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+<h1>
+গরম গরম নাস্তা,<br>
+এখন নাস্তা ভাই-এ!
+</h1>
+
+<p>
+সিঙ্গারা, চমচা, কেক, কলা ও রুটি —
+প্রতিটি মাত্র <strong>১০ টাকা</strong>
+</p>
+
+<a href="#menu" class="btn">
+অর্ডার করুন
+</a>
+
+</section>
+
+
+
+<!-- MENU -->
+
+<section id="menu">
+
+<h2 class="title">
+🍽️ আমাদের নাস্তা
+</h2>
+
+
+<div class="products">
+
+
+<!-- SINGARA -->
+
+<div class="product">
+
+<div class="food">🥟</div>
+
+<h3>সিঙ্গারা</h3>
+
+<div class="price">
+১০ টাকা
+</div>
+
+<button onclick="addToCart('সিঙ্গারা')">
+কার্টে যোগ করুন
+</button>
+
+</div>
+
+
+<!-- CHOMCHA -->
+
+<div class="product">
+
+<div class="food">🍩</div>
+
+<h3>চমচা</h3>
+
+<div class="price">
+১০ টাকা
+</div>
+
+<button onclick="addToCart('চমচা')">
+কার্টে যোগ করুন
+</button>
+
+</div>
+
+
+<!-- CAKE -->
+
+<div class="product">
+
+<div class="food">🍰</div>
+
+<h3>কেক</h3>
+
+<div class="price">
+১০ টাকা
+</div>
+
+<button onclick="addToCart('কেক')">
+কার্টে যোগ করুন
+</button>
+
+</div>
+
+
+<!-- BANANA -->
+
+<div class="product">
+
+<div class="food">🍌</div>
+
+<h3>কলা</h3>
+
+<div class="price">
+১০ টাকা
+</div>
+
+<button onclick="addToCart('কলা')">
+কার্টে যোগ করুন
+</button>
+
+</div>
+
+
+<!-- RUTI -->
+
+<div class="product">
+
+<div class="food">🫓</div>
+
+<h3>রুটি</h3>
+
+<div class="price">
+১০ টাকা
+</div>
+
+<button onclick="addToCart('রুটি')">
+কার্টে যোগ করুন
+</button>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+<!-- INFORMATION -->
+
+<section class="info" id="contact">
+
+
+<div class="info-box">
+
+<h3>
+📍 ঠিকানা
+</h3>
+
+<p>
+কান্তির হাট
+</p>
+
+</div>
+
+
+<div class="info-box">
+
+<h3>
+🚚 ডেলিভারি
+</h3>
+
+<p>
+ডেলিভারি চার্জ মাত্র ১ টাকা
+</p>
+
+</div>
+
+
+<div class="info-box">
+
+<h3>
+📱 WhatsApp
+</h3>
+
+<p>
+01761235402
+</p>
+
+<p>
+WhatsApp-এ অর্ডার করুন
+</p>
+
+</div>
+
+
+</section>
+
+
+
+<!-- CART BUTTON -->
+
+<div
+class="cart-button"
+onclick="toggleCart()">
+
+🛒 কার্ট
+(<span id="cartCount">0</span>)
+
+</div>
+
+
+
+<!-- CART BOX -->
+
+<div
+class="cart-box"
+id="cartBox">
+
+
+<h3>
+🛒 আপনার অর্ডার
+</h3>
+
+<br>
+
+
+<div id="cartItems">
+
+কার্ট খালি
+
+</div>
+
+
+<div class="total">
+
+খাবারের মূল্য:
+<span id="foodTotal">
+০
+</span>
+টাকা
+
+<br>
+
+🚚 ডেলিভারি:
+১ টাকা
+
+<br>
+
+💰 সর্বমোট:
+<span id="grandTotal">
+০
+</span>
+টাকা
+
+</div>
+
+
+
+<!-- CUSTOMER NAME -->
+
+<div class="form-group">
+
+<label>
+আপনার নাম
+</label>
+
+<input
+type="text"
+id="customerName"
+placeholder="আপনার নাম লিখুন"
+>
+
+</div>
+
+
+
+<!-- CUSTOMER PHONE -->
+
+<div class="form-group">
+
+<label>
+মোবাইল নম্বর
+</label>
+
+<input
+type="tel"
+id="customerPhone"
+placeholder="01XXXXXXXXX"
+>
+
+</div>
+
+
+
+<!-- CUSTOMER ADDRESS -->
+
+<div class="form-group">
+
+<label>
+ডেলিভারি ঠিকানা
+</label>
+
+<textarea
+id="customerAddress"
+placeholder="আপনার সম্পূর্ণ ঠিকানা লিখুন"
+></textarea>
+
+</div>
+
+
+
+<!-- WHATSAPP BUTTON -->
+
+<button
+class="whatsapp-btn"
+onclick="sendWhatsApp()">
+
+🟢 WhatsApp-এ অর্ডার করুন
+
+</button>
+
+
+<!-- CLEAR -->
+
+<button
+class="clear-btn"
+onclick="clearCart()">
+
+কার্ট খালি করুন
+
+</button>
+
+
+</div>
+
+
+
+<!-- SUCCESS -->
+
+<div
+class="success-message"
+id="successMessage">
+
+<div class="icon">
+✅
+</div>
+
+<h2>
+অর্ডার সফলভাবে পাঠানো হয়েছে!
+</h2>
+
+<p>
+আপনার অর্ডারের জন্য ধন্যবাদ।
+</p>
+
+<p>
+নাস্তা ভাই খুব শীঘ্রই আপনার সাথে যোগাযোগ করবে।
+</p>
+
+<button onclick="closeSuccess()">
+ঠিক আছে
+</button>
+
+</div>
+
+
+
+<!-- FOOTER -->
+
+<footer>
+
+© 2026 নাস্তা ভাই
+
+<br>
+
+আপনার পছন্দের নাস্তা ❤️
+
+</footer>
+
+
+
+<script>
+
+
+/* CART */
+
+let cart = [];
+
+
+
+/* ADD TO CART */
+
+function addToCart(product){
+
+    cart.push(product);
+
+    updateCart();
+
+    alert(
+        product +
+        " কার্টে যোগ হয়েছে!"
+    );
+
+}
+
+
+
+/* UPDATE CART */
+
+function updateCart(){
+
+
+    document.getElementById(
+        "cartCount"
+    ).innerText = cart.length;
+
+
+    let cartItems =
+        document.getElementById(
+            "cartItems"
+        );
+
+
+    let foodTotal =
+        document.getElementById(
+            "foodTotal"
+        );
+
+
+    let grandTotal =
+        document.getElementById(
+            "grandTotal"
+        );
+
+
+
+    if(cart.length === 0){
+
+        cartItems.innerHTML =
+            "কার্ট খালি";
+
+        foodTotal.innerText =
+            "০";
+
+        grandTotal.innerText =
+            "০";
+
+        return;
+
+    }
+
+
+
+    let products = {};
+
+
+
+    cart.forEach(function(item){
+
+        if(products[item]){
+
+            products[item]++;
+
+        }else{
+
+            products[item] = 1;
+
+        }
+
+    });
+
+
+
+    let html = "";
+
+
+
+    for(let item in products){
+
+        let quantity =
+            products[item];
+
+
+        html += `
+
+        <div class="cart-item">
+
+        <span>
+        ${item} × ${quantity}
+        </span>
+
+        <b>
+        ${quantity * 10} টাকা
+        </b>
+
+        </div>
+
+        `;
+
+    }
+
+
+
+    cartItems.innerHTML =
+        html;
+
+
+
+    let total =
+        cart.length * 10;
+
+
+
+    foodTotal.innerText =
+        total;
+
+
+
+    grandTotal.innerText =
+        total + 1;
+
+}
+
+
+
+/* OPEN / CLOSE CART */
+
+function toggleCart(){
+
+    let box =
+        document.getElementById(
+            "cartBox"
+        );
+
+
+    if(box.style.display === "block"){
+
+        box.style.display =
+            "none";
+
+    }else{
+
+        box.style.display =
+            "block";
+
+    }
+
+}
+
+
+
+/* CLEAR CART */
+
+function clearCart(){
+
+    cart = [];
+
+    updateCart();
+
+}
+
+
+
+/* SEND WHATSAPP */
+
+function sendWhatsApp(){
+
+
+    /* CHECK CART */
+
+    if(cart.length === 0){
+
+        alert(
+            "দয়া করে আগে কিছু খাবার কার্টে যোগ করুন।"
+        );
+
+        return;
+
+    }
+
+
+
+    /* CUSTOMER INFORMATION */
+
+    let name =
+        document.getElementById(
+            "customerName"
+        ).value.trim();
+
+
+
+    let phone =
+        document.getElementById(
+            "customerPhone"
+        ).value.trim();
+
+
+
+    let address =
+        document.getElementById(
+            "customerAddress"
+        ).value.trim();
+
+
+
+    /* VALIDATION */
+
+    if(name === ""){
+
+        alert(
+            "আপনার নাম লিখুন।"
+        );
+
+        return;
+
+    }
+
+
+
+    if(phone === ""){
+
+        alert(
+            "আপনার মোবাইল নম্বর লিখুন।"
+        );
+
+        return;
+
+    }
+
+
+
+    if(address === ""){
+
+        alert(
+            "আপনার ডেলিভারি ঠিকানা লিখুন।"
+        );
+
+        return;
+
+    }
+
+
+
+    /* COUNT PRODUCTS */
+
+    let products = {};
+
+
+
+    cart.forEach(function(item){
+
+        if(products[item]){
+
+            products[item]++;
+
+        }else{
+
+            products[item] = 1;
+
+        }
+
+    });
+
+
+
+    /* WHATSAPP MESSAGE */
+
+    let message =
+        "🛒 *নাস্তা ভাই - নতুন অর্ডার*%0A";
+
+
+    message +=
+        "----------------------------%0A";
+
+
+    message +=
+        "👤 নাম: " +
+        name +
+        "%0A";
+
+
+    message +=
+        "📱 মোবাইল: " +
+        phone +
+        "%0A";
+
+
+    message +=
+        "📍 ঠিকানা: " +
+        address +
+        "%0A%0A";
+
+
+    message +=
+        "🍽️ *অর্ডারের তালিকা:*%0A";
+
+
+
+    for(let item in products){
+
+        message +=
+            "• " +
+            item +
+            " × " +
+            products[item] +
+            " = " +
+            (products[item] * 10) +
+            " টাকা%0A";
+
+    }
+
+
+
+    /* PRICE */
+
+    let foodPrice =
+        cart.length * 10;
+
+
+    let delivery =
+        1;
+
+
+    let total =
+        foodPrice + delivery;
+
+
+
+    message +=
+        "%0A💰 খাবারের মূল্য: " +
+        foodPrice +
+        " টাকা%0A";
+
+
+    message +=
+        "🚚 ডেলিভারি: " +
+        delivery +
+        " টাকা%0A";
+
+
+    message +=
+        "💵 *সর্বমোট: " +
+        total +
+        " টাকা*%0A%0A";
+
+
+    message +=
+        "🙏 ধন্যবাদ।";
+
+
+
+    /*
+       YOUR WHATSAPP NUMBER
+
+       01761235402
+
+       INTERNATIONAL FORMAT:
+       8801761235402
+    */
+
+    let whatsappNumber =
+        "8801761235402";
+
+
+
+    let whatsappURL =
+        "https://wa.me/" +
+        whatsappNumber +
+        "?text=" +
+        message;
+
+
+
+    /* OPEN WHATSAPP */
+
+    window.open(
+        whatsappURL,
+        "_blank"
+    );
+
+
+
+    /*
+       IMPORTANT:
+
+       Order menu বন্ধ
+    */
+
+    document.getElementById(
+        "cartBox"
+    ).style.display =
+        "none";
+
+
+
+    /*
+       CART RESET
+    */
+
+    cart = [];
+
+    updateCart();
+
+
+
+    /*
+       CUSTOMER FORM RESET
+    */
+
+    document.getElementById(
+        "customerName"
+    ).value = "";
+
+
+
+    document.getElementById(
+        "customerPhone"
+    ).value = "";
+
+
+
+    document.getElementById(
+        "customerAddress"
+    ).value = "";
+
+
+
+    /*
+       SUCCESS MESSAGE
+    */
+
+    setTimeout(function(){
+
+        document.getElementById(
+            "successMessage"
+        ).style.display =
+            "block";
+
+    },500);
+
+}
+
+
+
+/* CLOSE SUCCESS MESSAGE */
+
+function closeSuccess(){
+
+    document.getElementById(
+        "successMessage"
+    ).style.display =
+        "none";
+
+}
+
+</script>
+
+
+</body>
+</html>
