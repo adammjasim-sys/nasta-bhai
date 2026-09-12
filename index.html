@@ -1,1240 +1,1259 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>নাস্তা ভাই | অনলাইন নাস্তা অর্ডার</title>
+  <title>নাস্তা ভাই | অনলাইন নাস্তা অর্ডার</title>
 
-<style>
+  <meta name="description" content="নাস্তা ভাই - সিঙ্গারা, চমচা, কেক, কলা ও রুটি অনলাইনে অর্ডার করুন।">
+  <meta name="theme-color" content="#ff5a00">
 
-*{
-    box-sizing:border-box;
-    margin:0;
-    padding:0;
-}
-
-body{
-    font-family:Arial,"Noto Sans Bengali",sans-serif;
-    background:#fff8ef;
-    color:#332018;
-}
-
-/* HEADER */
-
-header{
-    background:linear-gradient(135deg,#ff7b00,#e63900);
-    color:white;
-    padding:15px 6%;
-    position:sticky;
-    top:0;
-    z-index:1000;
-    box-shadow:0 3px 15px rgba(0,0,0,.2);
-}
-
-.nav{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-}
-
-.logo{
-    font-size:28px;
-    font-weight:bold;
-}
-
-.logo small{
-    display:block;
-    font-size:12px;
-    font-weight:normal;
-}
-
-.nav a{
-    color:white;
-    text-decoration:none;
-    margin-left:20px;
-    font-weight:bold;
-}
-
-/* HERO */
-
-.hero{
-    padding:65px 6%;
-    text-align:center;
-    background:linear-gradient(135deg,#fff0d4,#ffd9a3);
-}
-
-.hero h1{
-    font-size:45px;
-    margin-bottom:15px;
-}
-
-.hero p{
-    font-size:20px;
-    margin-bottom:25px;
-}
-
-.btn{
-    display:inline-block;
-    background:#d62828;
-    color:white;
-    text-decoration:none;
-    border:0;
-    border-radius:10px;
-    padding:13px 25px;
-    font-size:17px;
-    font-weight:bold;
-    cursor:pointer;
-}
-
-/* PRODUCTS */
-
-section{
-    padding:50px 6%;
-}
-
-.title{
-    text-align:center;
-    font-size:32px;
-    margin-bottom:30px;
-}
-
-.products{
-    display:grid;
-    grid-template-columns:repeat(5,1fr);
-    gap:20px;
-}
-
-.product{
-    background:white;
-    border-radius:18px;
-    padding:20px;
-    text-align:center;
-    border:1px solid #f0ddc5;
-    box-shadow:0 5px 20px rgba(0,0,0,.08);
-    transition:.3s;
-}
-
-.product:hover{
-    transform:translateY(-5px);
-}
-
-.food{
-    font-size:65px;
-}
-
-.product h3{
-    font-size:21px;
-    margin:8px 0;
-}
-
-.price{
-    color:#d62828;
-    font-size:23px;
-    font-weight:bold;
-    margin-bottom:12px;
-}
-
-.product button{
-    background:#f77f00;
-    color:white;
-    border:0;
-    border-radius:8px;
-    padding:10px 15px;
-    cursor:pointer;
-    font-weight:bold;
-}
-
-/* INFORMATION */
-
-.info{
-    background:#332018;
-    color:white;
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:20px;
-}
-
-.info-box{
-    text-align:center;
-    padding:20px;
-}
-
-.info-box h3{
-    color:#ffb703;
-    margin-bottom:8px;
-}
-
-/* CART BUTTON */
-
-.cart-button{
-    position:fixed;
-    right:20px;
-    bottom:20px;
-    background:#d62828;
-    color:white;
-    padding:15px 20px;
-    border-radius:50px;
-    cursor:pointer;
-    font-weight:bold;
-    box-shadow:0 5px 20px rgba(0,0,0,.3);
-    z-index:2000;
-}
-
-/* CART */
-
-.cart-box{
-    display:none;
-    position:fixed;
-    right:20px;
-    bottom:80px;
-    width:380px;
-    max-width:calc(100% - 40px);
-    background:white;
-    padding:22px;
-    border-radius:15px;
-    box-shadow:0 5px 30px rgba(0,0,0,.3);
-    z-index:2000;
-    max-height:80vh;
-    overflow-y:auto;
-}
-
-.cart-item{
-    display:flex;
-    justify-content:space-between;
-    padding:8px 0;
-    border-bottom:1px solid #eee;
-}
-
-.total{
-    font-size:19px;
-    font-weight:bold;
-    margin:15px 0;
-    line-height:1.8;
-}
-
-/* FORM */
-
-.form-group{
-    margin-bottom:12px;
-}
-
-.form-group label{
-    display:block;
-    font-weight:bold;
-    margin-bottom:5px;
-}
-
-.form-group input,
-.form-group textarea{
-    width:100%;
-    padding:11px;
-    border:1px solid #ccc;
-    border-radius:8px;
-    font-size:15px;
-}
-
-.form-group textarea{
-    min-height:70px;
-    resize:vertical;
-}
-
-/* WHATSAPP */
-
-.whatsapp-btn{
-    width:100%;
-    background:#25D366;
-    color:white;
-    border:0;
-    padding:13px;
-    border-radius:9px;
-    font-size:17px;
-    font-weight:bold;
-    cursor:pointer;
-}
-
-.clear-btn{
-    width:100%;
-    background:#777;
-    color:white;
-    border:0;
-    padding:9px;
-    border-radius:8px;
-    margin-top:8px;
-    cursor:pointer;
-}
-
-/* SUCCESS MESSAGE */
-
-.success-message{
-    display:none;
-    position:fixed;
-    top:50%;
-    left:50%;
-    transform:translate(-50%,-50%);
-    width:90%;
-    max-width:420px;
-    background:white;
-    padding:30px;
-    border-radius:18px;
-    text-align:center;
-    box-shadow:0 10px 40px rgba(0,0,0,.3);
-    z-index:5000;
-}
-
-.success-message .icon{
-    font-size:60px;
-}
-
-.success-message h2{
-    color:#25a244;
-    margin:10px 0;
-}
-
-.success-message button{
-    margin-top:15px;
-    background:#f77f00;
-    color:white;
-    border:0;
-    padding:11px 20px;
-    border-radius:8px;
-    font-weight:bold;
-    cursor:pointer;
-}
-
-/* FOOTER */
-
-footer{
-    background:#211711;
-    color:white;
-    text-align:center;
-    padding:22px;
-}
-
-/* MOBILE */
-
-@media(max-width:900px){
-
-    .products{
-        grid-template-columns:repeat(2,1fr);
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
-    .info{
-        grid-template-columns:1fr;
+    body {
+      font-family: Arial, "Noto Sans Bengali", sans-serif;
+      background: #fff8f2;
+      color: #333;
+      line-height: 1.6;
     }
 
-    .hero h1{
-        font-size:35px;
-    }
-}
-
-@media(max-width:500px){
-
-    .logo{
-        font-size:23px;
-    }
-
-    .nav a{
-        display:none;
+    /* HEADER */
+    header {
+      background: linear-gradient(135deg, #ff6b00, #ff3300);
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.15);
     }
 
-    .products{
-        grid-template-columns:1fr 1fr;
-        gap:12px;
+    .header-inner {
+      max-width: 1200px;
+      margin: auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
     }
 
-    .product{
-        padding:12px;
+    .logo {
+      font-size: 27px;
+      font-weight: bold;
     }
 
-    .food{
-        font-size:50px;
+    .tagline {
+      font-size: 13px;
+      opacity: 0.9;
     }
 
-}
+    nav {
+      display: flex;
+      gap: 20px;
+    }
 
-</style>
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #fff0df, #fffaf5);
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .hero h1 {
+      color: #e84900;
+      font-size: 38px;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      margin-bottom: 25px;
+    }
+
+    .hero-btn {
+      display: inline-block;
+      background: #ff5700;
+      color: white;
+      text-decoration: none;
+      padding: 13px 28px;
+      border-radius: 30px;
+      font-weight: bold;
+      box-shadow: 0 5px 12px rgba(255,87,0,0.3);
+    }
+
+    .hero-btn:hover {
+      background: #d93f00;
+    }
+
+    /* COMMON */
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 45px 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      color: #e84900;
+      font-size: 30px;
+      margin-bottom: 30px;
+    }
+
+    /* PRODUCTS */
+    .products {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 18px;
+    }
+
+    .product {
+      background: white;
+      border-radius: 15px;
+      padding: 22px 15px;
+      text-align: center;
+      box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+      transition: 0.25s;
+    }
+
+    .product:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 7px 20px rgba(0,0,0,0.12);
+    }
+
+    .product-icon {
+      font-size: 55px;
+      margin-bottom: 10px;
+    }
+
+    .product h3 {
+      font-size: 20px;
+      margin-bottom: 5px;
+    }
+
+    .price {
+      color: #e84900;
+      font-size: 21px;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .add-btn {
+      width: 100%;
+      border: none;
+      background: #ff5700;
+      color: white;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    .add-btn:hover {
+      background: #d93f00;
+    }
+
+    /* INFO */
+    .info-section {
+      background: #fff0e4;
+    }
+
+    .info-grid {
+      max-width: 1000px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .info-box {
+      background: white;
+      padding: 25px;
+      text-align: center;
+      border-radius: 15px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+    }
+
+    .info-icon {
+      font-size: 35px;
+      margin-bottom: 8px;
+    }
+
+    .info-box h3 {
+      color: #e84900;
+      margin-bottom: 6px;
+    }
+
+    /* CART BUTTON */
+    .cart-floating {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 2000;
+      background: #ff5700;
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 14px 20px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 5px 18px rgba(0,0,0,0.25);
+    }
+
+    /* CART */
+    .cart-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 3000;
+      padding: 15px;
+      overflow-y: auto;
+    }
+
+    .cart-box {
+      max-width: 600px;
+      background: white;
+      margin: 30px auto;
+      border-radius: 18px;
+      padding: 25px;
+      position: relative;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.25);
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 15px;
+      margin-bottom: 15px;
+    }
+
+    .cart-header h2 {
+      color: #e84900;
+    }
+
+    .close-cart {
+      border: none;
+      background: #eee;
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid #eee;
+      padding: 12px 0;
+    }
+
+    .cart-item-name {
+      font-weight: bold;
+      flex: 1;
+    }
+
+    .qty-control {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .qty-btn {
+      width: 30px;
+      height: 30px;
+      border: none;
+      border-radius: 6px;
+      background: #ff5700;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .qty-number {
+      min-width: 25px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .cart-summary {
+      margin-top: 20px;
+      background: #fff5ed;
+      padding: 15px;
+      border-radius: 10px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin: 7px 0;
+    }
+
+    .grand-total {
+      border-top: 1px solid #ddd;
+      padding-top: 10px;
+      margin-top: 10px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #e84900;
+    }
+
+    /* FORM */
+    .order-form {
+      margin-top: 20px;
+    }
+
+    .order-form h3 {
+      margin-bottom: 12px;
+      color: #e84900;
+    }
+
+    .order-form input,
+    .order-form textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+      font-family: inherit;
+    }
+
+    .order-form textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .whatsapp-btn {
+      width: 100%;
+      border: none;
+      background: #25D366;
+      color: white;
+      padding: 13px;
+      border-radius: 8px;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 5px;
+    }
+
+    .whatsapp-btn:hover {
+      background: #1da851;
+    }
+
+    .clear-btn {
+      width: 100%;
+      border: none;
+      background: #eee;
+      color: #555;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    /* WHATSAPP FLOATING */
+    .whatsapp-floating {
+      position: fixed;
+      left: 20px;
+      bottom: 20px;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #25D366;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 27px;
+      z-index: 1999;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    /* TOAST */
+    .toast {
+      visibility: hidden;
+      opacity: 0;
+      position: fixed;
+      left: 50%;
+      bottom: 85px;
+      transform: translateX(-50%);
+      background: #222;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 30px;
+      z-index: 5000;
+      transition: 0.3s;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    /* SUCCESS */
+    .success-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 6000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .success-box {
+      background: white;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      padding: 35px 25px;
+      border-radius: 18px;
+    }
+
+    .success-icon {
+      font-size: 55px;
+      margin-bottom: 10px;
+    }
+
+    .success-box h2 {
+      color: #25a854;
+      margin-bottom: 10px;
+    }
+
+    .success-close {
+      margin-top: 20px;
+      background: #ff5700;
+      color: white;
+      border: none;
+      padding: 11px 25px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #222;
+      color: white;
+      text-align: center;
+      padding: 25px 15px;
+    }
+
+    /* TABLET */
+    @media (max-width: 900px) {
+      .products {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* MOBILE */
+    @media (max-width: 600px) {
+      .header-inner {
+        padding: 11px 14px;
+      }
+
+      .logo {
+        font-size: 22px;
+      }
+
+      .tagline {
+        display: none;
+      }
+
+      nav {
+        gap: 10px;
+        font-size: 14px;
+      }
+
+      .hero {
+        padding: 45px 15px;
+      }
+
+      .hero h1 {
+        font-size: 28px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .container {
+        padding: 35px 12px;
+      }
+
+      .section-title {
+        font-size: 25px;
+      }
+
+      .products {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .product {
+        padding: 17px 10px;
+      }
+
+      .product-icon {
+        font-size: 43px;
+      }
+
+      .product h3 {
+        font-size: 17px;
+      }
+
+      .price {
+        font-size: 18px;
+      }
+
+      .add-btn {
+        font-size: 14px;
+        padding: 9px;
+      }
+
+      .cart-floating {
+        right: 12px;
+        bottom: 12px;
+        padding: 12px 16px;
+        font-size: 14px;
+      }
+
+      .whatsapp-floating {
+        left: 12px;
+        bottom: 12px;
+        width: 47px;
+        height: 47px;
+        font-size: 24px;
+      }
+
+      .cart-box {
+        margin: 10px auto;
+        padding: 18px;
+      }
+
+      .cart-item {
+        flex-wrap: wrap;
+      }
+
+      .toast {
+        font-size: 13px;
+        max-width: 90%;
+        white-space: normal;
+        text-align: center;
+      }
+    }
+  </style>
 </head>
-
 
 <body>
 
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
 
-<!-- HEADER -->
+      <div>
+        <div class="logo">🍴 নাস্তা ভাই</div>
+        <div class="tagline">স্বাদের নাস্তা, আপনার হাতের কাছে</div>
+      </div>
 
-<header>
+      <nav>
+        <a href="#menu">মেনু</a>
+        <a href="#contact">যোগাযোগ</a>
+      </nav>
 
-<div class="nav">
+    </div>
+  </header>
 
-<div class="logo">
 
-🍴 নাস্তা ভাই
+  <!-- HERO -->
+  <section class="hero">
 
-<small>
-স্বাদের নাস্তা, আপনার হাতের কাছে
-</small>
+    <h1>গরম গরম নাস্তা, এখন নাস্তা ভাই-এ! 😋</h1>
 
-</div>
+    <p>
+      সিঙ্গারা, চমচা, কেক, কলা ও রুটি —
+      প্রতিটি মাত্র <strong>১০ টাকা</strong>
+    </p>
 
-<div>
+    <a href="#menu" class="hero-btn">
+      🛒 অর্ডার করুন
+    </a>
 
-<a href="#menu">মেনু</a>
+  </section>
 
-<a href="#contact">যোগাযোগ</a>
 
-</div>
+  <!-- MENU -->
+  <section id="menu" class="container">
 
-</div>
+    <h2 class="section-title">🍽️ আমাদের মেনু</h2>
 
-</header>
+    <div class="products">
 
+      <div class="product">
+        <div class="product-icon">🥟</div>
+        <h3>সিঙ্গারা</h3>
+        <div class="price">৳ ১০</div>
+        <button class="add-btn" onclick="addToCart('সিঙ্গারা')">
+          কার্টে যোগ করুন
+        </button>
+      </div>
 
 
-<!-- HERO -->
+      <div class="product">
+        <div class="product-icon">🍩</div>
+        <h3>চমচা</h3>
+        <div class="price">৳ ১০</div>
+        <button class="add-btn" onclick="addToCart('চমচা')">
+          কার্টে যোগ করুন
+        </button>
+      </div>
 
-<section class="hero">
 
-<h1>
-গরম গরম নাস্তা,<br>
-এখন নাস্তা ভাই-এ!
-</h1>
+      <div class="product">
+        <div class="product-icon">🍰</div>
+        <h3>কেক</h3>
+        <div class="price">৳ ১০</div>
+        <button class="add-btn" onclick="addToCart('কেক')">
+          কার্টে যোগ করুন
+        </button>
+      </div>
 
-<p>
-সিঙ্গারা, চমচা, কেক, কলা ও রুটি —
-প্রতিটি মাত্র <strong>১০ টাকা</strong>
-</p>
 
-<a href="#menu" class="btn">
-অর্ডার করুন
-</a>
+      <div class="product">
+        <div class="product-icon">🍌</div>
+        <h3>কলা</h3>
+        <div class="price">৳ ১০</div>
+        <button class="add-btn" onclick="addToCart('কলা')">
+          কার্টে যোগ করুন
+        </button>
+      </div>
 
-</section>
 
+      <div class="product">
+        <div class="product-icon">🫓</div>
+        <h3>রুটি</h3>
+        <div class="price">৳ ১০</div>
+        <button class="add-btn" onclick="addToCart('রুটি')">
+          কার্টে যোগ করুন
+        </button>
+      </div>
 
+    </div>
 
-<!-- MENU -->
+  </section>
 
-<section id="menu">
 
-<h2 class="title">
-🍽️ আমাদের নাস্তা
-</h2>
+  <!-- INFO -->
+  <section id="contact" class="info-section">
 
+    <div class="container">
 
-<div class="products">
+      <h2 class="section-title">📍 আমাদের তথ্য</h2>
 
+      <div class="info-grid">
 
-<!-- SINGARA -->
+        <div class="info-box">
+          <div class="info-icon">📍</div>
+          <h3>ঠিকানা</h3>
+          <p>কান্তির হাট</p>
+        </div>
 
-<div class="product">
+        <div class="info-box">
+          <div class="info-icon">🚚</div>
+          <h3>ডেলিভারি</h3>
+          <p>প্রতি পিসে ডেলিভারি চার্জ ১ টাকা</p>
+        </div>
 
-<div class="food">🥟</div>
+        <div class="info-box">
+          <div class="info-icon">📱</div>
+          <h3>WhatsApp</h3>
+          <p>01533747102</p>
+        </div>
 
-<h3>সিঙ্গারা</h3>
+      </div>
 
-<div class="price">
-১০ টাকা
-</div>
+    </div>
 
-<button onclick="addToCart('সিঙ্গারা')">
-কার্টে যোগ করুন
-</button>
+  </section>
 
-</div>
 
+  <!-- FLOATING WHATSAPP -->
+  <a
+    class="whatsapp-floating"
+    href="https://wa.me/8801533747102"
+    target="_blank"
+    title="WhatsApp করুন">
+    ☎
+  </a>
 
-<!-- CHOMCHA -->
 
-<div class="product">
+  <!-- CART BUTTON -->
+  <button class="cart-floating" onclick="toggleCart()">
+    🛒 কার্ট (<span id="cartCount">0</span>)
+  </button>
 
-<div class="food">🍩</div>
 
-<h3>চমচা</h3>
+  <!-- CART -->
+  <div class="cart-overlay" id="cartOverlay">
 
-<div class="price">
-১০ টাকা
-</div>
+    <div class="cart-box">
 
-<button onclick="addToCart('চমচা')">
-কার্টে যোগ করুন
-</button>
+      <div class="cart-header">
 
-</div>
+        <h2>🛒 আপনার কার্ট</h2>
 
+        <button class="close-cart" onclick="toggleCart()">
+          ×
+        </button>
 
-<!-- CAKE -->
+      </div>
 
-<div class="product">
 
-<div class="food">🍰</div>
+      <div id="cartItems">
 
-<h3>কেক</h3>
+        <p style="text-align:center;color:#777;">
+          আপনার কার্ট খালি।
+        </p>
 
-<div class="price">
-১০ টাকা
-</div>
+      </div>
 
-<button onclick="addToCart('কেক')">
-কার্টে যোগ করুন
-</button>
 
-</div>
+      <div class="cart-summary">
 
+        <div class="summary-row">
+          <span>খাবারের মূল্য:</span>
+          <strong>৳ <span id="foodTotal">0</span></strong>
+        </div>
 
-<!-- BANANA -->
+        <div class="summary-row">
+          <span>ডেলিভারি চার্জ:</span>
+          <strong>৳ <span id="deliveryTotal">0</span></strong>
+        </div>
 
-<div class="product">
+        <div class="summary-row grand-total">
+          <span>সর্বমোট:</span>
+          <span>৳ <span id="grandTotal">0</span></span>
+        </div>
 
-<div class="food">🍌</div>
+      </div>
 
-<h3>কলা</h3>
 
-<div class="price">
-১০ টাকা
-</div>
+      <!-- ORDER FORM -->
+      <div class="order-form">
 
-<button onclick="addToCart('কলা')">
-কার্টে যোগ করুন
-</button>
+        <h3>📋 অর্ডারের তথ্য</h3>
 
-</div>
+        <input
+          type="text"
+          id="customerName"
+          placeholder="আপনার নাম লিখুন">
 
+        <input
+          type="tel"
+          id="customerPhone"
+          placeholder="মোবাইল নম্বর লিখুন">
 
-<!-- RUTI -->
+        <textarea
+          id="customerAddress"
+          placeholder="ডেলিভারি ঠিকানা লিখুন"></textarea>
 
-<div class="product">
 
-<div class="food">🫓</div>
+        <button class="whatsapp-btn" onclick="sendWhatsApp()">
+          🟢 WhatsApp-এ অর্ডার করুন
+        </button>
 
-<h3>রুটি</h3>
+        <button class="clear-btn" onclick="clearCart()">
+          🗑️ কার্ট খালি করুন
+        </button>
 
-<div class="price">
-১০ টাকা
-</div>
+      </div>
 
-<button onclick="addToCart('রুটি')">
-কার্টে যোগ করুন
-</button>
+    </div>
 
-</div>
+  </div>
 
 
-</div>
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
 
-</section>
 
+  <!-- SUCCESS -->
+  <div class="success-modal" id="successModal">
 
+    <div class="success-box">
 
-<!-- INFORMATION -->
+      <div class="success-icon">✅</div>
 
-<section class="info" id="contact">
+      <h2>WhatsApp খুলেছে!</h2>
 
+      <p>
+        WhatsApp-এ আপনার অর্ডারের তথ্য দেওয়া হয়েছে।
+        সেখানে <strong>Send</strong> চাপ দিয়ে অর্ডারটি পাঠিয়ে দিন।
+      </p>
 
-<div class="info-box">
+      <button class="success-close" onclick="closeSuccess()">
+        ঠিক আছে
+      </button>
 
-<h3>
-📍 ঠিকানা
-</h3>
+    </div>
 
-<p>
-কান্তির হাট
-</p>
+  </div>
 
-</div>
 
+  <!-- FOOTER -->
+  <footer>
 
-<div class="info-box">
+    <p>
+      © 2026 নাস্তা ভাই — স্বাদের নাস্তা, আপনার হাতের কাছে ❤️
+    </p>
 
-<h3>
-🚚 ডেলিভারি
-</h3>
+  </footer>
 
-<p>
-ডেলিভারি চার্জ মাত্র ১ টাকা
-</p>
 
-</div>
+  <script>
 
+    /* =========================
+       PRODUCT DATA
+    ========================= */
 
-<div class="info-box">
+    const products = {
 
-<h3>
-📱 WhatsApp
-</h3>
+      "সিঙ্গারা": {
+        price: 10,
+        icon: "🥟"
+      },
 
-<p>
-01533747102
-</p>
+      "চমচা": {
+        price: 10,
+        icon: "🍩"
+      },
 
-<p>
-WhatsApp-এ অর্ডার করুন
-</p>
+      "কেক": {
+        price: 10,
+        icon: "🍰"
+      },
 
-</div>
+      "কলা": {
+        price: 10,
+        icon: "🍌"
+      },
 
+      "রুটি": {
+        price: 10,
+        icon: "🫓"
+      }
 
-</section>
+    };
 
 
+    /* =========================
+       CART
+    ========================= */
 
-<!-- CART BUTTON -->
+    let cart = {};
 
-<div
-class="cart-button"
-onclick="toggleCart()">
 
-🛒 কার্ট
-(<span id="cartCount">0</span>)
+    /* ADD TO CART */
 
-</div>
+    function addToCart(productName) {
 
+      if (cart[productName]) {
 
+        cart[productName]++;
 
-<!-- CART BOX -->
+      } else {
 
-<div
-class="cart-box"
-id="cartBox">
+        cart[productName] = 1;
 
+      }
 
-<h3>
-🛒 আপনার অর্ডার
-</h3>
+      updateCart();
 
-<br>
-
-
-<div id="cartItems">
-
-কার্ট খালি
-
-</div>
-
-
-<div class="total">
-
-খাবারের মূল্য:
-<span id="foodTotal">
-০
-</span>
-টাকা
-
-<br>
-
-🚚 ডেলিভারি:
-১ টাকা
-
-<br>
-
-💰 সর্বমোট:
-<span id="grandTotal">
-০
-</span>
-টাকা
-
-</div>
-
-
-
-<!-- CUSTOMER NAME -->
-
-<div class="form-group">
-
-<label>
-আপনার নাম
-</label>
-
-<input
-type="text"
-id="customerName"
-placeholder="আপনার নাম লিখুন"
->
-
-</div>
-
-
-
-<!-- CUSTOMER PHONE -->
-
-<div class="form-group">
-
-<label>
-মোবাইল নম্বর
-</label>
-
-<input
-type="tel"
-id="customerPhone"
-placeholder="01XXXXXXXXX"
->
-
-</div>
-
-
-
-<!-- CUSTOMER ADDRESS -->
-
-<div class="form-group">
-
-<label>
-ডেলিভারি ঠিকানা
-</label>
-
-<textarea
-id="customerAddress"
-placeholder="আপনার সম্পূর্ণ ঠিকানা লিখুন"
-></textarea>
-
-</div>
-
-
-
-<!-- WHATSAPP BUTTON -->
-
-<button
-class="whatsapp-btn"
-onclick="sendWhatsApp()">
-
-🟢 WhatsApp-এ অর্ডার করুন
-
-</button>
-
-
-<!-- CLEAR -->
-
-<button
-class="clear-btn"
-onclick="clearCart()">
-
-কার্ট খালি করুন
-
-</button>
-
-
-</div>
-
-
-
-<!-- SUCCESS -->
-
-<div
-class="success-message"
-id="successMessage">
-
-<div class="icon">
-✅
-</div>
-
-<h2>
-অর্ডার সফলভাবে পাঠানো হয়েছে!
-</h2>
-
-<p>
-আপনার অর্ডারের জন্য ধন্যবাদ।
-</p>
-
-<p>
-নাস্তা ভাই খুব শীঘ্রই আপনার সাথে যোগাযোগ করবে।
-</p>
-
-<button onclick="closeSuccess()">
-ঠিক আছে
-</button>
-
-</div>
-
-
-
-<!-- FOOTER -->
-
-<footer>
-
-© 2026 নাস্তা ভাই
-
-<br>
-
-আপনার পছন্দের নাস্তা ❤️
-
-</footer>
-
-
-
-<script>
-
-
-/* CART */
-
-let cart = [];
-
-
-
-/* ADD TO CART */
-
-function addToCart(product){
-
-    cart.push(product);
-
-    updateCart();
-
-    alert(
-        product +
-        " কার্টে যোগ হয়েছে!"
-    );
-
-}
-
-
-
-/* UPDATE CART */
-
-function updateCart(){
-
-
-    document.getElementById(
-        "cartCount"
-    ).innerText = cart.length;
-
-
-    let cartItems =
-        document.getElementById(
-            "cartItems"
-        );
-
-
-    let foodTotal =
-        document.getElementById(
-            "foodTotal"
-        );
-
-
-    let grandTotal =
-        document.getElementById(
-            "grandTotal"
-        );
-
-
-
-    if(cart.length === 0){
-
-        cartItems.innerHTML =
-            "কার্ট খালি";
-
-        foodTotal.innerText =
-            "০";
-
-        grandTotal.innerText =
-            "০";
-
-        return;
+      showToast(productName + " কার্টে যোগ হয়েছে ✓");
 
     }
 
 
+    /* INCREASE */
 
-    let products = {};
+    function increaseQty(productName) {
 
+      cart[productName]++;
 
+      updateCart();
 
-    cart.forEach(function(item){
-
-        if(products[item]){
-
-            products[item]++;
-
-        }else{
-
-            products[item] = 1;
-
-        }
-
-    });
+    }
 
 
+    /* DECREASE */
 
-    let html = "";
+    function decreaseQty(productName) {
+
+      if (cart[productName] > 1) {
+
+        cart[productName]--;
+
+      } else {
+
+        delete cart[productName];
+
+      }
+
+      updateCart();
+
+    }
 
 
+    /* UPDATE CART */
 
-    for(let item in products){
+    function updateCart() {
 
-        let quantity =
-            products[item];
+      const cartItems = document.getElementById("cartItems");
+
+      let totalItems = 0;
+      let foodTotal = 0;
+
+      let html = "";
+
+
+      Object.keys(cart).forEach(function(productName) {
+
+        const quantity = cart[productName];
+
+        const price = products[productName].price;
+
+        const itemTotal = quantity * price;
+
+        totalItems += quantity;
+
+        foodTotal += itemTotal;
 
 
         html += `
 
-        <div class="cart-item">
+          <div class="cart-item">
 
-        <span>
-        ${item} × ${quantity}
-        </span>
+            <div class="cart-item-name">
 
-        <b>
-        ${quantity * 10} টাকা
-        </b>
+              ${products[productName].icon}
+              ${productName}
 
-        </div>
+              <br>
+
+              <small>
+                ৳ ${price} × ${quantity}
+                = ৳ ${itemTotal}
+              </small>
+
+            </div>
+
+
+            <div class="qty-control">
+
+              <button
+                class="qty-btn"
+                onclick="decreaseQty('${productName}')">
+                −
+              </button>
+
+              <span class="qty-number">
+                ${quantity}
+              </span>
+
+              <button
+                class="qty-btn"
+                onclick="increaseQty('${productName}')">
+                +
+              </button>
+
+            </div>
+
+          </div>
 
         `;
 
-    }
+      });
 
 
+      if (totalItems === 0) {
 
-    cartItems.innerHTML =
-        html;
+        html = `
+          <p style="text-align:center;color:#777;">
+            আপনার কার্ট খালি।
+          </p>
+        `;
 
-
-
-    let total =
-        cart.length * 10;
-
-
-
-    foodTotal.innerText =
-        total;
+      }
 
 
+      /*
+        প্রতি পিসে ডেলিভারি চার্জ ১ টাকা
+      */
 
-    grandTotal.innerText =
-        total + 1;
+      const delivery = totalItems * 1;
 
-}
-
-
-
-/* OPEN / CLOSE CART */
-
-function toggleCart(){
-
-    let box =
-        document.getElementById(
-            "cartBox"
-        );
+      const grandTotal = foodTotal + delivery;
 
 
-    if(box.style.display === "block"){
+      cartItems.innerHTML = html;
 
-        box.style.display =
-            "none";
+      document.getElementById("cartCount").innerText = totalItems;
 
-    }else{
+      document.getElementById("foodTotal").innerText = foodTotal;
 
-        box.style.display =
-            "block";
+      document.getElementById("deliveryTotal").innerText = delivery;
+
+      document.getElementById("grandTotal").innerText = grandTotal;
 
     }
 
-}
+
+    /* OPEN / CLOSE CART */
+
+    function toggleCart() {
+
+      const overlay = document.getElementById("cartOverlay");
+
+      if (overlay.style.display === "block") {
+
+        overlay.style.display = "none";
+
+      } else {
+
+        overlay.style.display = "block";
+
+      }
+
+    }
 
 
+    /* CLEAR CART */
 
-/* CLEAR CART */
+    function clearCart() {
 
-function clearCart(){
+      cart = {};
 
-    cart = [];
+      updateCart();
 
-    updateCart();
+      showToast("কার্ট খালি করা হয়েছে");
 
-}
-
-
-
-/* SEND WHATSAPP */
-
-function sendWhatsApp(){
+    }
 
 
-    /* CHECK CART */
+    /* TOAST */
 
-    if(cart.length === 0){
+    function showToast(message) {
 
-        alert(
-            "দয়া করে আগে কিছু খাবার কার্টে যোগ করুন।"
-        );
+      const toast = document.getElementById("toast");
+
+      toast.innerText = message;
+
+      toast.classList.add("show");
+
+
+      setTimeout(function() {
+
+        toast.classList.remove("show");
+
+      }, 1800);
+
+    }
+
+
+    /* =========================
+       WHATSAPP ORDER
+    ========================= */
+
+    function sendWhatsApp() {
+
+      const totalItems = Object.values(cart)
+        .reduce((sum, quantity) => sum + quantity, 0);
+
+
+      if (totalItems === 0) {
+
+        showToast("প্রথমে কার্টে খাবার যোগ করুন");
 
         return;
 
-    }
+      }
 
 
-
-    /* CUSTOMER INFORMATION */
-
-    let name =
-        document.getElementById(
-            "customerName"
-        ).value.trim();
+      const name =
+        document.getElementById("customerName").value.trim();
 
 
-
-    let phone =
-        document.getElementById(
-            "customerPhone"
-        ).value.trim();
+      const phone =
+        document.getElementById("customerPhone").value.trim();
 
 
-
-    let address =
-        document.getElementById(
-            "customerAddress"
-        ).value.trim();
+      const address =
+        document.getElementById("customerAddress").value.trim();
 
 
+      if (!name) {
 
-    /* VALIDATION */
+        showToast("আপনার নাম লিখুন");
 
-    if(name === ""){
-
-        alert(
-            "আপনার নাম লিখুন।"
-        );
+        document.getElementById("customerName").focus();
 
         return;
 
-    }
+      }
 
 
+      if (!phone) {
 
-    if(phone === ""){
+        showToast("মোবাইল নম্বর লিখুন");
 
-        alert(
-            "আপনার মোবাইল নম্বর লিখুন।"
-        );
-
-        return;
-
-    }
-
-
-
-    if(address === ""){
-
-        alert(
-            "আপনার ডেলিভারি ঠিকানা লিখুন।"
-        );
+        document.getElementById("customerPhone").focus();
 
         return;
 
-    }
+      }
 
 
+      if (!address) {
 
-    /* COUNT PRODUCTS */
+        showToast("ডেলিভারি ঠিকানা লিখুন");
 
-    let products = {};
+        document.getElementById("customerAddress").focus();
 
+        return;
 
-
-    cart.forEach(function(item){
-
-        if(products[item]){
-
-            products[item]++;
-
-        }else{
-
-            products[item] = 1;
-
-        }
-
-    });
+      }
 
 
+      let foodTotal = 0;
 
-    /* WHATSAPP MESSAGE */
-
-    let message =
-        "🛒 *নাস্তা ভাই - নতুন অর্ডার*%0A";
+      let orderText = "";
 
 
-    message +=
-        "----------------------------%0A";
+      Object.keys(cart).forEach(function(productName) {
+
+        const quantity = cart[productName];
+
+        const price = products[productName].price;
+
+        const itemTotal = quantity * price;
+
+        foodTotal += itemTotal;
 
 
-    message +=
-        "👤 নাম: " +
-        name +
-        "%0A";
+        orderText +=
+          "• " +
+          productName +
+          " × " +
+          quantity +
+          " = ৳ " +
+          itemTotal +
+          "\n";
+
+      });
 
 
-    message +=
-        "📱 মোবাইল: " +
-        phone +
-        "%0A";
+      const delivery = totalItems;
+
+      const grandTotal = foodTotal + delivery;
 
 
-    message +=
-        "📍 ঠিকানা: " +
-        address +
-        "%0A%0A";
+      const message =
+
+`🍴 *নাস্তা ভাই - নতুন অর্ডার*
+
+👤 *নাম:* ${name}
+
+📱 *মোবাইল:* ${phone}
+
+📍 *ঠিকানা:* ${address}
+
+🛒 *অর্ডার:*
+${orderText}
+📦 *মোট পিস:* ${totalItems}
+
+🍽️ খাবারের মূল্য: ৳ ${foodTotal}
+🚚 ডেলিভারি চার্জ: ৳ ${delivery}
+
+💰 *সর্বমোট: ৳ ${grandTotal}*
+
+ধন্যবাদ ❤️
+নাস্তা ভাই`;
 
 
-    message +=
-        "🍽️ *অর্ডারের তালিকা:*%0A";
+      const whatsappNumber = "8801533747102";
 
 
-
-    for(let item in products){
-
-        message +=
-            "• " +
-            item +
-            " × " +
-            products[item] +
-            " = " +
-            (products[item] * 10) +
-            " টাকা%0A";
-
-    }
-
-
-
-    /* PRICE */
-
-    let foodPrice =
-        cart.length * 10;
-
-
-    let delivery =
-        1;
-
-
-    let total =
-        foodPrice + delivery;
-
-
-
-    message +=
-        "%0A💰 খাবারের মূল্য: " +
-        foodPrice +
-        " টাকা%0A";
-
-
-    message +=
-        "🚚 ডেলিভারি: " +
-        delivery +
-        " টাকা%0A";
-
-
-    message +=
-        "💵 *সর্বমোট: " +
-        total +
-        " টাকা*%0A%0A";
-
-
-    message +=
-        "🙏 ধন্যবাদ।";
-
-
-
-    /*
-       YOUR WHATSAPP NUMBER
-
-       01533747102
-
-       INTERNATIONAL FORMAT:
-       8801533747102
-    */
-
-    let whatsappNumber =
-        "8801533747102";
-
-
-
-    let whatsappURL =
+      const whatsappURL =
         "https://wa.me/" +
         whatsappNumber +
         "?text=" +
-        message;
+        encodeURIComponent(message);
 
 
-
-    /* OPEN WHATSAPP */
-
-    window.open(
-        whatsappURL,
-        "_blank"
-    );
+      window.open(whatsappURL, "_blank");
 
 
+      document.getElementById("cartOverlay").style.display = "none";
 
-    /*
-       IMPORTANT:
+      document.getElementById("successModal").style.display = "flex";
 
-       Order menu বন্ধ
-    */
-
-    document.getElementById(
-        "cartBox"
-    ).style.display =
-        "none";
+    }
 
 
+    /* SUCCESS CLOSE */
 
-    /*
-       CART RESET
-    */
+    function closeSuccess() {
 
-    cart = [];
+      document.getElementById("successModal").style.display = "none";
+
+      cart = {};
+
+      updateCart();
+
+      document.getElementById("customerName").value = "";
+
+      document.getElementById("customerPhone").value = "";
+
+      document.getElementById("customerAddress").value = "";
+
+    }
+
+
+    /* INITIAL CART */
 
     updateCart();
 
-
-
-    /*
-       CUSTOMER FORM RESET
-    */
-
-    document.getElementById(
-        "customerName"
-    ).value = "";
-
-
-
-    document.getElementById(
-        "customerPhone"
-    ).value = "";
-
-
-
-    document.getElementById(
-        "customerAddress"
-    ).value = "";
-
-
-
-    /*
-       SUCCESS MESSAGE
-    */
-
-    setTimeout(function(){
-
-        document.getElementById(
-            "successMessage"
-        ).style.display =
-            "block";
-
-    },500);
-
-}
-
-
-
-/* CLOSE SUCCESS MESSAGE */
-
-function closeSuccess(){
-
-    document.getElementById(
-        "successMessage"
-    ).style.display =
-        "none";
-
-}
-
-</script>
-
+  </script>
 
 </body>
 </html>
